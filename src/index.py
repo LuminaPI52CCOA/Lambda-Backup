@@ -60,6 +60,9 @@ def run_database_dump(
         "--triggers",
         "--events",
         "--set-gtid-purged=OFF",
+        "--no-tablespaces",
+        "--column-statistics=0",
+        "--ssl-mode=REQUIRED",
         db_name,
     ]
 
