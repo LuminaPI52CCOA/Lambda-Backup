@@ -42,7 +42,7 @@ class TestLambdaBackup(unittest.TestCase):
 
             with patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
                 size = backup_module.run_database_dump(
-                    db_host="10.0.20.10",
+                    db_host="lumina-db-prod.xxxx.us-east-1.rds.amazonaws.com",
                     db_port="3306",
                     db_user="lumina_user",
                     db_password="secret_password",
@@ -58,7 +58,11 @@ class TestLambdaBackup(unittest.TestCase):
 
             called_args, called_kwargs = mock_popen.call_args
             self.assertIn("Lumina", called_args[0])
+            self.assertIn("--host=lumina-db-prod.xxxx.us-east-1.rds.amazonaws.com", called_args[0])
             self.assertIn("--single-transaction", called_args[0])
+            self.assertIn("--no-tablespaces", called_args[0])
+            self.assertIn("--column-statistics=0", called_args[0])
+            self.assertIn("--ssl-mode=REQUIRED", called_args[0])
             self.assertEqual(called_kwargs["env"]["MYSQL_PWD"], "secret_password")
 
     def test_run_database_dump_raises_on_nonzero_exit(self):
